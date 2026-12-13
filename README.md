@@ -1,5 +1,7 @@
 # Poker NL2 — Școala (RO)
 
+**Aplicația live: https://davidstef77.github.io/poker-nl2/** (merge și offline după prima vizită; se poate instala ca aplicație din browser).
+
 Aplicație statică (Vite + React + TS) pentru învățat Texas Hold'em cash NL2 6-max. Fără backend, fără bani reali.
 
 ```
