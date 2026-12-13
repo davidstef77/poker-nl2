@@ -254,19 +254,27 @@ function CoachBox({ a }: { a: Advice }) {
   const label = a.action === 'raise' || a.action === 'bet'
     ? `${ACT_RO[a.action]}${a.sizeTo ? ' la ' + fmtBB(a.sizeTo) : ''}${a.sizeLabel ? ` (${a.sizeLabel})` : ''}`
     : ACT_RO[a.action];
+  const short = a.equity == null
+    ? a.explanation
+    : a.toCall > 0
+      ? `Equity ${pctStr(a.equity)}, ai nevoie de ${pctStr(a.required)}.`
+      : `Equity ${pctStr(a.equity)} contra range-ului estimat.`;
   return (
-    <div className="stack">
-      <div className="rec">Recomandat: <span className="warn">{label}</span></div>
-      <div>{a.explanation}</div>
-      <div className="kv">
-        <span>Poziție</span><span>{a.position}</span>
-        <span>Pot</span><span>{fmtBB(a.pot)}</span>
-        {a.toCall > 0 && <><span>De plătit</span><span>{fmtBB(a.toCall)}</span></>}
-        {a.toCall > 0 && <><span>Pot odds necesare</span><span>{pctStr(a.required)}</span></>}
-        {a.equity != null && <><span>Equity (vs range estimat)</span><span><b>{pctStr(a.equity)}</b></span></>}
-        {a.street !== 'preflop' && a.street !== 'river' && <><span>Outs</span><span>{a.outs}{a.outs ? ` (~${pctStr(a.outsPct)} regula 2/4)` : ''}</span></>}
-      </div>
-      {a.equity != null && <div className="bar"><i style={{ width: pctStr(a.equity) }} /></div>}
+    <div>
+      <div className="rec">{label}</div>
+      <div className="muted" style={{ marginTop: 2 }}>{short}</div>
+      <details className="coach-more">
+        <summary>De ce</summary>
+        {a.equity != null && <p style={{ margin: '6px 0 10px' }}>{a.explanation}</p>}
+        <div className="kv">
+          <span>Poziție</span><span>{a.position}</span>
+          <span>Pot</span><span>{fmtBB(a.pot)}</span>
+          {a.toCall > 0 && <><span>De plătit</span><span>{fmtBB(a.toCall)}</span></>}
+          {a.toCall > 0 && <><span>Pot odds necesare</span><span>{pctStr(a.required)}</span></>}
+          {a.equity != null && <><span>Equity</span><span>{pctStr(a.equity)}</span></>}
+          {a.street !== 'preflop' && a.street !== 'river' && <><span>Outs</span><span>{a.outs}{a.outs ? ` (~${pctStr(a.outsPct)} după regula 2 și 4)` : ''}</span></>}
+        </div>
+      </details>
     </div>
   );
 }

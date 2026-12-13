@@ -209,3 +209,17 @@ details.fold > summary::before { content: '+'; display: inline-block; width: 1.2
 details.fold[open] > summary::before { content: '−'; }
 details.fold[open] { padding-bottom: 16px; }
 .lesson-list .bar { height: 4px; }
+
+/* ecranul „Azi” */
+.today { max-width: 760px; }
+.plan { list-style: none; padding: 0; margin: 20px 0; counter-reset: step; }
+.plan li { display: flex; gap: 16px; align-items: center; background: var(--panel); border-radius: 12px; padding: 16px 20px; margin-bottom: 8px; counter-increment: step; }
+.plan li::before { content: counter(step); font-family: var(--display); font-weight: 700; font-size: 1.3rem; color: var(--muted); width: 1.2em; }
+.plan li.done::before { content: '✓'; color: var(--good); }
+.plan-text { flex: 1; min-width: 0; }
+.plan-title { font-weight: 600; }
+.plan li.done .plan-title { color: var(--muted); }
+.today-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .today-grid { grid-template-columns: 1fr; } .plan li { flex-wrap: wrap; } .plan li button { width: 100%; } }
+.coach-more { margin-top: 8px; font-size: .92rem; }
+.coach-more > summary { cursor: pointer; color: var(--muted); }

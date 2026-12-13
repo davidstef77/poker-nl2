@@ -1,6 +1,6 @@
 import { useState, Fragment } from 'react';
 import { LESSONS, Lesson, Block } from '../../data/lessons';
-import { usePersistent } from '../../store';
+import { usePersistent, bumpDaily } from '../../store';
 import { RangeViewer } from '../RangeViewer';
 import { Cards, PlayingCard } from '../common';
 import { HAND_RANKINGS, GLOSSARY } from '../../data/reference';
@@ -28,7 +28,7 @@ export default function Learn() {
       <div className="panel">
         {sel === 'trainer' || !lesson ? <RangeTrainer /> : (
           <LessonView key={lesson.id} l={lesson} done={!!done[lesson.id]}
-            onDone={() => setDone({ ...done, [lesson.id]: true })}
+            onDone={() => { setDone({ ...done, [lesson.id]: true }); bumpDaily({ lesson: true }); }}
             onNext={() => { const i = LESSONS.indexOf(lesson); if (i < LESSONS.length - 1) setSel(LESSONS[i + 1].id); }} />
         )}
       </div>
@@ -119,7 +119,7 @@ function RangeTrainer() {
   const [score, setScore] = usePersistent<{ ok: number; n: number }>('trainerScore', { ok: 0, n: 0 });
   const correct = recommendedPreflop(d.pos, d.code, d.sit as any);
   const options = d.sit.type === 'rfi' ? ['fold', 'raise'] : d.sit.type === 'vsRaise' ? ['fold', 'call', '3bet'] : ['fold', 'call', '4bet'];
-  const choose = (o: string) => { if (pick) return; setPick(o); setScore({ ok: score.ok + (o === correct ? 1 : 0), n: score.n + 1 }); };
+  const choose = (o: string) => { if (pick) return; setPick(o); setScore({ ok: score.ok + (o === correct ? 1 : 0), n: score.n + 1 }); bumpDaily({ drill: true, ok: o === correct }); };
   const next = () => { setD(newDrill(mode)); setPick(null); };
   const desc = d.sit.type === 'rfi' ? 'Toți dinaintea ta au dat fold.' : d.sit.type === 'vsRaise' ? `${d.sit.opener} a deschis cu raise. Restul fold.` : 'Ai deschis cu raise și un jucător ți-a dat 3-bet.';
   return (

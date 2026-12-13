@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import Practice from './ui/practice/Practice';
 import Reference from './ui/reference/Reference';
 import Learn from './ui/learn/Learn';
+import Today from './ui/Today';
 import { usePersistent } from './store';
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
       {!popup && (
         <nav className="topnav">
           <span className="brand">♠ Poker <b>NL2</b></span>
+          <NavLink className="nav" to="/azi">Azi</NavLink>
           <NavLink className="nav" to="/invata">Învață</NavLink>
           <NavLink className="nav" to="/practica">Practică</NavLink>
           <NavLink className="nav" to="/referinta">Referință</NavLink>
@@ -27,11 +29,12 @@ export default function App() {
         </nav>
       )}
       <Routes>
-        <Route path="/" element={<Navigate to="/invata" replace />} />
+        <Route path="/" element={<Navigate to="/azi" replace />} />
+        <Route path="/azi" element={<Today />} />
         <Route path="/invata/*" element={<Learn />} />
         <Route path="/practica" element={<Practice />} />
         <Route path="/referinta" element={<Reference compact={popup} />} />
-        <Route path="*" element={<Navigate to="/invata" replace />} />
+        <Route path="*" element={<Navigate to="/azi" replace />} />
       </Routes>
     </>
   );

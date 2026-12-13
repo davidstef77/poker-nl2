@@ -70,3 +70,17 @@ export const MAX_HISTORY = 2000;
 
 export function loadHistory(): HandRecord[] { return load<HandRecord[]>(HISTORY_KEY, []); }
 export function saveHistory(h: HandRecord[]) { save(HISTORY_KEY, h.slice(-MAX_HISTORY)); }
+
+// ——— progresul zilei (ecranul „Azi”) ———
+export const todayKey = () => new Date().toISOString().slice(0, 10);
+export interface Daily { date: string; lesson: boolean; drills: number; drillsOk: number }
+export function loadDaily(): Daily {
+  const d = load<Daily>('daily', { date: '', lesson: false, drills: 0, drillsOk: 0 });
+  return d.date === todayKey() ? d : { date: todayKey(), lesson: false, drills: 0, drillsOk: 0 };
+}
+export function bumpDaily(p: Partial<{ lesson: boolean; drill: boolean; ok: boolean }>) {
+  const d = loadDaily();
+  if (p.lesson) d.lesson = true;
+  if (p.drill) { d.drills++; if (p.ok) d.drillsOk++; }
+  save('daily', d);
+}
