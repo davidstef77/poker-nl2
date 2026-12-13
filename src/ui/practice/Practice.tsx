@@ -214,38 +214,37 @@ function Game() {
       <div className="stack">
         {settings.coach && hand && !hand.finished && (
           <div className="panel coach">
-            <h3 style={{ marginTop: 0 }}>🎓 Antrenor</h3>
-            {advice ? <CoachBox a={advice} /> : <p className="muted small">Așteaptă rândul tău… Urmărește ce fac ceilalți și din ce poziție.</p>}
+            {advice ? <CoachBox a={advice} /> : <p className="muted small" style={{ margin: 0 }}>Antrenorul îți dă sfatul când vine rândul tău.</p>}
           </div>
         )}
-        <div className="panel stack">
-          <h3 style={{ margin: 0 }}>Setări</h3>
-          <label className="row"><input type="checkbox" checked={settings.coach} onChange={(e) => set({ coach: e.target.checked })} /> Mod Antrenor (oprit = joc pe bune)</label>
-          <label className="row"><input type="checkbox" checked={settings.showStyles} onChange={(e) => set({ showStyles: e.target.checked })} /> Arată stilul boților</label>
-          <label className="row"><input type="checkbox" checked={settings.autoNext} onChange={(e) => set({ autoNext: e.target.checked })} /> Împarte automat mâna următoare</label>
-          <label className="row"><input type="checkbox" checked={settings.autoRebuy} onChange={(e) => set({ autoRebuy: e.target.checked })} /> Rebuy automat la 0</label>
-          <label className="row">Viteză boți
-            <input className="grow" type="range" min={100} max={2000} step={100} value={2100 - settings.speed} onChange={(e) => set({ speed: 2100 - +e.target.value })} />
-          </label>
-          <div className="small muted">Stack-ul tău: {fmtBB(hand ? hand.players[HERO].stack + (hand.finished ? 0 : 0) : stacks[HERO])} · buy-in-uri: {heroBuyins}</div>
-          <button onClick={() => { if (confirm('Resetezi stack-urile la 100bb?')) { setStacks([START, START, START, START, START, START]); setHand(null); } }}>Resetează masa</button>
-        </div>
+        <details className="fold">
+          <summary>Setări</summary>
+          <div className="stack">
+            <label className="row"><input type="checkbox" checked={settings.coach} onChange={(e) => set({ coach: e.target.checked })} /> Antrenor (oprit = joc pe bune)</label>
+            <label className="row"><input type="checkbox" checked={settings.showStyles} onChange={(e) => set({ showStyles: e.target.checked })} /> Arată stilul boților</label>
+            <label className="row"><input type="checkbox" checked={settings.autoNext} onChange={(e) => set({ autoNext: e.target.checked })} /> Împarte automat mâna următoare</label>
+            <label className="row"><input type="checkbox" checked={settings.autoRebuy} onChange={(e) => set({ autoRebuy: e.target.checked })} /> Rebuy automat la 0</label>
+            <label className="row">Viteza boților
+              <input className="grow" type="range" min={100} max={2000} step={100} value={2100 - settings.speed} onChange={(e) => set({ speed: 2100 - +e.target.value })} />
+            </label>
+            <div className="small muted">Buy-in-uri folosite: {heroBuyins}</div>
+            <button onClick={() => { if (confirm('Resetezi stack-urile la 100bb?')) { setStacks([START, START, START, START, START, START]); setHand(null); } }}>Resetează masa</button>
+          </div>
+        </details>
         {hand && (
-          <div className="panel">
-            <h3 style={{ marginTop: 0 }}>Acțiuni în mână</h3>
+          <details className="fold">
+            <summary>Istoricul mâinii</summary>
             <div className="loglist">
               {hand.log.map((a, i) => (
-                <div key={i}><span className="muted">{a.street}</span> · {hand.players[a.seat].name}: {actionLabel(a)}</div>
+                <div key={i}><span className="muted">{a.street}</span> {hand.players[a.seat].name}: {actionLabel(a)}</div>
               ))}
             </div>
-          </div>
+          </details>
         )}
-        {settings.showStyles && (
-          <div className="panel small">
-            <h3 style={{ marginTop: 0 }}>Adversarii</h3>
-            {BOT_STYLES.map((st, i) => <div key={i}><b>{BOT_NAMES[i]}</b> — {STYLES[st].label}: <span className="muted">{STYLES[st].descriere}</span></div>)}
-          </div>
-        )}
+        <details className="fold small">
+          <summary>Cine sunt adversarii</summary>
+          {BOT_STYLES.map((st, i) => <p key={i} style={{ margin: '0 0 8px' }}><b>{BOT_NAMES[i]}</b>, {STYLES[st].label.toLowerCase()}. <span className="muted">{STYLES[st].descriere}</span></p>)}
+        </details>
       </div>
     </div>
   );
